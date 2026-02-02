@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 AI Code Organizer - Test Page</h1>
+    
+    <div class="instructions">
+        <strong>Instructions:</strong>
+        <ol>
+            <li>Make sure the extension is loaded in Chrome</li>
+            <li>Press F12 to open Developer Tools</li>
+            <li>Look for console messages starting with "[AI Code Organizer]"</li>
+            <li>Click the extension icon and select "Toggle Sidebar"</li>
+            <li>The sidebar should appear on the right side</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Code Block 1: JavaScript</h2>
+        <p>Create file: <code>test.js</code></p>
+        <pre><code class="language-javascript">function hello() {
+    console.log('Hello World!');
+    return 'Success';
+}
+
+hello();</code></pre>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Code Block 2: HTML</h2>
+        <p>This should be detected as <code>index.html</code></p>
+        <pre><code class="language-html"><!DOCTYPE html>
+<html>
+<head>
+    <title>Test Page</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+</body>
+</html></code></pre>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Code Block 3: CSS</h2>
+        <pre><code class="language-css">body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}</code></pre>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Code Block 4: JSON</h2>
+        <p>manifest.json</p>
+        <pre><code class="language-json">{
+    "name": "My Extension",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "description": "A test extension"
+}</code></pre>
+    </div>
+
+    <script>
+        // Add console message to verify page loaded
+        console.log('✅ Test page loaded successfully');
+        console.log('📋 Code blocks on page:', document.querySelectorAll('pre code').length);
+        
+        // Check if extension is running
+        setTimeout(() => {
+            const sidebar = document.getElementById('ai-code-sidebar');
+            if (sidebar) {
+                console.log('✅ Extension sidebar detected!');
+            } else {
+                console.log('❌ Extension sidebar NOT found. Make sure:');
+                console.log('   1. Extension is loaded in chrome://extensions/');
+                console.log('   2. This page is saved as .html and opened in Chrome');
+                console.log('   3. You clicked "Toggle Sidebar" from extension icon');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
